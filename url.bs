@@ -2448,7 +2448,9 @@ and then runs these steps:
     <ol>
      <li><p>If <var>base</var> is null, or <var>base</var> has an <a for=url>opaque path</a> and
      <a>c</a> is not U+0023 (#), <a>missing-scheme-non-relative-URL</a> <a>validation error</a>,
-     return failure.
+     return failure. The latter condition applies only when <var>base</var> has an <a for=url>opaque
+     path</a>; that is, return failure if <var>base</var> is null, or if both <var>base</var> has an
+     <a for=url>opaque path</a> and <a>c</a> is not U+0023 (#).
 
      <li><p>Otherwise, if <var>base</var> has an <a for=url>opaque path</a> and <a>c</a> is
      U+0023 (#), set <var>url</var>'s <a for=url>scheme</a> to
