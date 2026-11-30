@@ -313,7 +313,7 @@ const url = new URL("💩", "mailto:user@example.org");</code></pre>
   <tr>
    <td><dfn>invalid-reverse-solidus</dfn>
    <td>
-    <p>The URL has a <a>special scheme</a> and it uses U+005C (\) instead of U+002F (/).
+    <p>The URL has a <a>special scheme</a> and it is incorrectly using U+005C (\) instead of U+002F (/).
     <p class=example id=example-invalid-reverse-solidus>"<code>https://example.org\path\to\file</code>"
    <td class=no>·
   <tr>
