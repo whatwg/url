@@ -71,8 +71,8 @@ might increase in scope somewhat.
 
 <hr>
 
-<p>To <dfn>serialize an integer</dfn>, represent it as the shortest possible decimal
-number.
+<p>To <dfn lt="serialize an integer">serialize</dfn> <var>integer</var> (an integer), represent
+<var>integer</var> as the shortest possible decimal number.
 
 
 <h3 id=writing>Writing</h3>
@@ -370,7 +370,7 @@ const url = new URL("c|/path/to/file", "file:///d:/");</code></pre>
 <p>The <dfn>EOF code point</dfn> is a conceptual code point that signifies the end of a string or
 code point stream.
 
-<p>A <dfn>pointer</dfn> for a <a for=/>string</a> <var>input</var> is an integer that points to a
+<p>A <dfn>pointer</dfn> for <var>input</var> (a <a for=/>string</a>) is an integer that points to a
 <a for=/>code point</a> within <var>input</var>. Initially it points to the start of
 <var>input</var>. If it is &minus;1 it points nowhere. If it is greater than or equal to
 <var>input</var>'s <a for=string>code point length</a>, it points to the <a>EOF code point</a>.
@@ -406,14 +406,14 @@ following this advice is fatal, whereas for <a href="#url-rendering-i18n">URL re
 <a>percent-encoded bytes</a> would not be rendered <a for=string>percent-decoded</a>.
 
 <div algorithm>
-<p>To <dfn for=byte id=percent-encode>percent-encode</dfn> a <a for=/>byte</a> <var>byte</var>,
+<p>To <dfn for=byte id=percent-encode>percent-encode</dfn> <var>byte</var> (a <a for=/>byte</a>),
 return a <a for=/>string</a> consisting of U+0025 (%), followed by two <a>ASCII upper hex digits</a>
 representing <var>byte</var>.
 </div>
 
 <div algorithm>
-<p>To <dfn export for="byte sequence" id=percent-decode>percent-decode</dfn> a
-<a for=/>byte sequence</a> <var>input</var>, run these steps:
+<p>To <dfn export for="byte sequence" id=percent-decode>percent-decode</dfn> <var>input</var> (a
+<a for=/>byte sequence</a>):
 
 <p class=warning>Using anything but <a>UTF-8 decode without BOM</a> when <var>input</var> contains
 bytes that are not <a>ASCII bytes</a> might be insecure and is not recommended.
@@ -452,8 +452,8 @@ bytes that are not <a>ASCII bytes</a> might be insecure and is not recommended.
 </div>
 
 <div algorithm>
-<p>To <dfn export for=string>percent-decode</dfn> a <a for=/>scalar value string</a>
-<var>input</var>:
+<p>To <dfn export for=string>percent-decode</dfn> <var>input</var> (a
+<a for=/>scalar value string</a>):
 
 <ol>
  <li><p>Let <var>bytes</var> be the <a>UTF-8 encoding</a> of <var>input</var>.
@@ -515,9 +515,9 @@ all code points, except the <a>ASCII alphanumeric</a>, U+002A (*), U+002D (-), U
 U+005F (_).
 
 <div algorithm>
-<p>To <dfn for=string>percent-encode after encoding</dfn>, given an <a for=/>encoding</a>
-<var>encoding</var>, <a for=/>scalar value string</a> <var>input</var>, and a
-<a>percent-encode set</a> <var>percentEncodeSet</var>:
+<p>To <dfn for=string>percent-encode after encoding</dfn>, given <var>encoding</var> (an
+<a for=/>encoding</a>), <var>input</var> (a <a for=/>scalar value string</a>), and
+<var>percentEncodeSet</var> (a <a>percent-encode set</a>):
 
 <ol>
  <li><p><a for=/>Assert</a>: <var>encoding</var> is <a for=/>UTF-8</a> or
@@ -587,15 +587,15 @@ represented.
 </div>
 
 <div algorithm>
-<p>To <dfn for="code point" id=utf-8-percent-encode>UTF-8 percent-encode</dfn> a
-<a for=/>scalar value</a> <var>scalarValue</var> using a <var>percentEncodeSet</var>, return the
+<p>To <dfn for="code point" id=utf-8-percent-encode>UTF-8 percent-encode</dfn>
+<var>scalarValue</var> (a <a for=/>scalar value</a>) given <var>percentEncodeSet</var>, return the
 result of running <a for=string>percent-encode after encoding</a> with <a for=/>UTF-8</a>,
 <var>scalarValue</var> as a <a for=/>string</a>, and <var>percentEncodeSet</var>.
 </div>
 
 <div algorithm>
-<p>To <dfn export for=string>UTF-8 percent-encode</dfn> a <a for=/>scalar value string</a>
-<var>input</var> using a <var>percentEncodeSet</var>, return the result of running
+<p>To <dfn export for=string>UTF-8 percent-encode</dfn> <var>input</var> (a
+<a for=/>scalar value string</a>) given <var>percentEncodeSet</var>, return the result of running
 <a for=string>percent-encode after encoding</a> with <a for=/>UTF-8</a>, <var>input</var>, and
 <var>percentEncodeSet</var>.
 </div>
@@ -776,7 +776,7 @@ in the sections that follow.
 realm within a network.
 [[RFC1034]]
 
-<p>The <dfn export lt="domain label">domain labels</dfn> of a <a>domain</a> <var>domain</var> are
+<p>The <dfn export lt="domain label">domain labels</dfn> of <var>domain</var> (a <a>domain</a>) are
 the result of <a>strictly splitting</a> <var>domain</var> on U+002E (.).
 
 <p class=note>The <code>example.com</code> and <code>example.com.</code> <a for=/>domains</a> are
@@ -813,7 +813,7 @@ U+005B ([), U+005C (\), U+005D (]), U+005E (^), or U+007C (|).
 a <a>C0 control</a>, U+0025 (%), or U+007F DELETE.
 
 <div algorithm>
-<p>To obtain the <dfn export for=host>public suffix</dfn> of a <a for=/>host</a> <var>host</var>,
+<p>To obtain the <dfn export for=host>public suffix</dfn> of <var>host</var> (a <a for=/>host</a>),
 run these steps. They return null or a <a for=/>domain</a> representing a portion of <var>host</var>
 that is included on the <cite>Public Suffix List</cite>. [[!PSL]]
 
@@ -835,8 +835,8 @@ that is included on the <cite>Public Suffix List</cite>. [[!PSL]]
 </div>
 
 <div algorithm>
-<p>To obtain the <dfn export for=host>registrable domain</dfn> of a <a for=/>host</a>
-<var>host</var>, run these steps. They return null or a <a for=/>domain</a> formed by
+<p>To obtain the <dfn export for=host>registrable domain</dfn> of <var>host</var> (a
+<a for=/>host</a>), run these steps. They return null or a <a for=/>domain</a> formed by
 <var>host</var>'s <a for=host>public suffix</a> and the <a for=/>domain label</a> preceding it, if
 any.
 
@@ -927,9 +927,9 @@ concepts.
 <h3 id=idna>IDNA</h3>
 
 <div algorithm>
-<p>The <dfn id=concept-domain-to-ascii>domain parser</dfn> algorithm, given a
-<a for=/>scalar value string</a> <var>domain</var> and a boolean <var>beStrict</var>, runs these
-steps. They return failure or a <a for=/>domain</a>.
+<p>The <dfn id=concept-domain-to-ascii>domain parser</dfn> algorithm, given <var>domain</var> (a
+<a for=/>scalar value string</a>) and <var>beStrict</var> (a boolean), runs these steps. They
+return failure or a <a for=/>domain</a>.
 
 <ol>
  <li><p>Let <var>strictResult</var> be the result of running <a>domain parser ToASCII</a> with
@@ -988,8 +988,8 @@ steps. They return failure or a <a for=/>domain</a>.
 </div>
 
 <div algorithm>
-<p>The <dfn>domain parser ToASCII</dfn> algorithm, given a <a for=/>scalar value string</a>
-<var>domain</var> and a boolean <var>beStrict</var>, returns the result of running
+<p>The <dfn>domain parser ToASCII</dfn> algorithm, given <var>domain</var> (a
+<a for=/>scalar value string</a>) and <var>beStrict</var> (a boolean), returns the result of running
 <a abstract-op lt=ToASCII>Unicode ToASCII</a> with <i>domain_name</i> set to <var>domain</var>,
 <i>CheckHyphens</i> set to <var>beStrict</var>, <i>CheckBidi</i> set to true, <i>CheckJoiners</i>
 set to true, <i>UseSTD3ASCIIRules</i> set to <var>beStrict</var>, <i>Transitional_Processing</i>
@@ -998,8 +998,8 @@ set to false. [[!UTS46]]
 </div>
 
 <div algorithm>
-<p>The <dfn id=concept-domain-to-unicode>domain to Unicode</dfn> algorithm, given a <a>domain</a>
-<var>domain</var>, runs these steps:
+<p>The <dfn id=concept-domain-to-unicode>domain to Unicode</dfn> algorithm, given <var>domain</var>
+(a <a>domain</a>), runs these steps:
 
 <ol>
  <li><p>Let <var>result</var> be the result of running
@@ -1097,9 +1097,9 @@ to be distinguished.
 <h3 id=host-parsing>Host parsing</h3>
 
 <div algorithm>
-<p>The <dfn export id=concept-host-parser lt="host parser|host parsing">host parser</dfn> takes a
-<a>scalar value string</a> <var>input</var> with an optional boolean <var>isOpaque</var> (default
-false), and then runs these steps. They return failure or a <a for=/>host</a>.
+<p>The <dfn export id=concept-host-parser lt="host parser|host parsing">host parser</dfn> takes
+<var>input</var> (a <a>scalar value string</a>) and <var>isOpaque</var> (a boolean) with default
+false, and then runs these steps. They return failure or a <a for=/>host</a>.
 
 <ol>
  <li>
@@ -1150,7 +1150,7 @@ false), and then runs these steps. They return failure or a <a for=/>host</a>.
 <hr>
 
 <div algorithm>
-<p>The <dfn>ends in a number checker</dfn> takes an <a>ASCII string</a> <var>input</var> and then
+<p>The <dfn>ends in a number checker</dfn> takes <var>input</var> (an <a>ASCII string</a>) and then
 runs these steps. They return a boolean.
 
 <ol>
@@ -1183,7 +1183,7 @@ runs these steps. They return a boolean.
 </div>
 
 <div algorithm>
-<p>The <dfn id=concept-ipv4-parser>IPv4 parser</dfn> takes an <a>ASCII string</a> <var>input</var>
+<p>The <dfn id=concept-ipv4-parser>IPv4 parser</dfn> takes <var>input</var> (an <a>ASCII string</a>)
 and then runs these steps. They return failure or an <a for=/>IPv4 address</a>.
 
 <p class=note>The <a for=/>IPv4 parser</a> is not to be invoked directly. Instead check that the
@@ -1258,7 +1258,7 @@ return value of the <a for=/>host parser</a> is an <a for=/>IPv4 address</a>.
 </div>
 
 <div algorithm>
-<p>The <dfn>IPv4 number parser</dfn> takes an <a>ASCII string</a> <var>input</var> and then runs
+<p>The <dfn>IPv4 number parser</dfn> takes <var>input</var> (an <a>ASCII string</a>) and then runs
 these steps. They return failure or a <a for=/>tuple</a> of a number and a boolean.
 
 <ol>
@@ -1313,8 +1313,9 @@ these steps. They return failure or a <a for=/>tuple</a> of a number and a boole
 <hr>
 
 <div algorithm>
-<p>The <dfn id=concept-ipv6-parser>IPv6 parser</dfn> takes a <a>scalar value string</a>
-<var>input</var> and then runs these steps. They return failure or an <a for=/>IPv6 address</a>.
+<p>The <dfn id=concept-ipv6-parser>IPv6 parser</dfn> takes <var>input</var> (a
+<a>scalar value string</a>) and then runs these steps. They return failure or an
+<a for=/>IPv6 address</a>.
 
 <p class=note>The <a for=/>IPv6 parser</a> could in theory be invoked directly, but please discuss
 actually doing that with the editors of this document first.
@@ -1481,8 +1482,8 @@ actually doing that with the editors of this document first.
 <hr>
 
 <div algorithm>
-<p>The <dfn export id=concept-opaque-host-parser>opaque-host parser</dfn> takes a
-<a>scalar value string</a> <var>input</var>, and then runs these steps. They return failure or an
+<p>The <dfn export id=concept-opaque-host-parser>opaque-host parser</dfn> takes <var>input</var> (a
+<a>scalar value string</a>), and then runs these steps. They return failure or an
 <a for=/>opaque host</a>.
 
 <ol>
@@ -1504,8 +1505,9 @@ actually doing that with the editors of this document first.
 <h3 id=host-serializing>Host serializing</h3>
 
 <div algorithm>
-<p>The <dfn id=concept-host-serializer lt="host serializer">host serializer</dfn> takes a
-<a for=/>host</a> <var>host</var> and then runs these steps. They return an <a>ASCII string</a>.
+<p>The <dfn id=concept-host-serializer lt="host serializer">host serializer</dfn> takes
+<var>host</var> (a <a for=/>host</a>) and then runs these steps. They return an
+<a>ASCII string</a>.
 
 <ol>
  <li><p>If <var>host</var> is an <a>IPv4 address</a>, return the result of
@@ -1520,8 +1522,8 @@ actually doing that with the editors of this document first.
 </div>
 
 <div algorithm>
-<p>The <dfn id=concept-ipv4-serializer>IPv4 serializer</dfn> takes an <a>IPv4 address</a>
-<var>address</var> and then runs these steps. They return an <a>ASCII string</a>.
+<p>The <dfn id=concept-ipv4-serializer>IPv4 serializer</dfn> takes <var>address</var> (an
+<a>IPv4 address</a>) and then runs these steps. They return an <a>ASCII string</a>.
 
 <ol>
  <li><p>Let <var>output</var> be the empty string.
@@ -1545,8 +1547,8 @@ actually doing that with the editors of this document first.
 </div>
 
 <div algorithm>
-<p>The <dfn id=concept-ipv6-serializer>IPv6 serializer</dfn> takes an <a>IPv6 address</a>
-<var>address</var> and then runs these steps. They return an <a>ASCII string</a>.
+<p>The <dfn id=concept-ipv6-serializer>IPv6 serializer</dfn> takes <var>address</var> (an
+<a>IPv6 address</a>) and then runs these steps. They return an <a>ASCII string</a>.
 
 <ol>
  <li><p>Let <var>output</var> be the empty string.
@@ -1593,8 +1595,8 @@ A Recommendation for IPv6 Address Text Representation.
 </div>
 
 <div algorithm>
-<p>To <dfn>find the IPv6 address compressed piece index</dfn> given an <a for=/>IPv6 address</a>
-<var>address</var>:
+<p>To <dfn>find the IPv6 address compressed piece index</dfn> given <var>address</var> (an
+<a for=/>IPv6 address</a>):
 
 <ol>
  <li><p>Let <var>longestIndex</var> be null.
@@ -1647,9 +1649,10 @@ A Recommendation for IPv6 Address Text Representation.
 <h3 id=host-equivalence>Host equivalence</h3>
 
 <div algorithm>
-<p>To determine whether a <a for=/>host</a> <var>A</var>
-<dfn export for=host id=concept-host-equals lt=equal>equals</dfn> <a for=/>host</a> <var>B</var>,
-return true if <var>A</var> and <var>B</var> are <a for=/>equal</a>; otherwise false.
+<p>To determine whether <var>A</var> (a <a for=/>host</a>)
+<dfn export for=host id=concept-host-equals lt=equal>equals</dfn> <var>B</var> (a
+<a for=/>host</a>), return true if <var>A</var> and <var>B</var> are <a for=/>equal</a>; otherwise
+false.
 </div>
 
 <p class=XXX>Certificate comparison requires a host equivalence check that ignores the
@@ -1814,8 +1817,9 @@ unified model would be, please file an issue.
 represents a universal identifier. To disambiguate from a <a>valid URL string</a> it can also be
 referred to as a <a for=/>URL record</a>.
 
-<p>A <a for=/>URL</a>'s <a>equality</a>, given <a for=/>URLs</a> <var>A</var> and <var>B</var>,
-returns true if <var>A</var> <a for=url>equals</a> <var>B</var>; otherwise false.
+<p>A <a for=/>URL</a>'s <a>equality</a>, given <var>A</var> (a <a for=/>URL</a>) and <var>B</var>
+(a <a for=/>URL</a>), returns true if <var>A</var> <a for=url>equals</a> <var>B</var>; otherwise
+false.
 
 <p>A <a for=/>URL</a>'s <dfn export for=url id=concept-url-scheme>scheme</dfn> is an
 <a>ASCII string</a> that identifies the type of <a for=/>URL</a> and can be used to
@@ -2254,10 +2258,9 @@ different document encoding. Using the <a>UTF-8</a> encoding everywhere solves t
 <h3 id=url-parsing>URL parsing</h3>
 
 <div algorithm>
-<p>The <dfn export id=concept-url-parser lt="URL parser">URL parser</dfn> takes a
-<a>scalar value string</a> <var>input</var>, with an optional null or <a>base URL</a>
-<var>base</var> (default null) and an optional <a for=/>encoding</a> <var>encoding</var> (default
-<a>UTF-8</a>), and then runs these steps:
+<p>The <dfn export id=concept-url-parser lt="URL parser">URL parser</dfn> takes <var>input</var> (a
+<a>scalar value string</a>), <var>base</var> (null or a <a>base URL</a>) with default null, and
+<var>encoding</var> (an <a for=/>encoding</a>) with default <a>UTF-8</a>, and then runs these steps:
 
 <p class=note>Non-web-browser implementations only need to implement the <a>basic URL parser</a>.
 
@@ -2285,12 +2288,11 @@ different document encoding. Using the <a>UTF-8</a> encoding everywhere solves t
 <hr>
 
 <div algorithm="basic URL parser">
-<p>The <dfn export id=concept-basic-url-parser lt="basic URL parser">basic URL parser</dfn> takes a
-<a>scalar value string</a> <var>input</var>, with an optional null or <a>base URL</a>
-<var>base</var> (default null), an optional <a for=/>encoding</a> <var>encoding</var> (default
-<a>UTF-8</a>), an optional <a for=/>URL</a> <dfn export for="basic URL parser"><var>url</var></dfn>,
-and an optional state override <dfn export for="basic URL parser"><var>state override</var></dfn>,
-and then runs these steps:
+<p>The <dfn export id=concept-basic-url-parser lt="basic URL parser">basic URL parser</dfn> takes
+<var>input</var> (a <a>scalar value string</a>), <var>base</var> (null or a <a>base URL</a>) with
+default null, <var>encoding</var> (an <a for=/>encoding</a>) with default <a>UTF-8</a>, an optional
+<dfn export for="basic URL parser"><var>url</var></dfn> (a <a for=/>URL</a>), and an optional
+<dfn export for="basic URL parser"><var>state override</var></dfn>, and then runs these steps:
 
 <div class=note>
  <p>The <var>encoding</var> argument is a legacy concept only relevant for <cite>HTML</cite>. The
@@ -3152,14 +3154,14 @@ and then runs these steps:
 <hr>
 
 <div algorithm>
-<p>To <dfn export id=set-the-username for=url>set the username</dfn> given a <var>url</var> and
+<p>To <dfn export id=set-the-username for=url>set the username</dfn> given <var>url</var> and
 <var>username</var>, set <var>url</var>'s <a for=url>username</a> to the result of running
 <a for=string>UTF-8 percent-encode</a> on <var>username</var> using the
 <a>userinfo percent-encode set</a>.
 </div>
 
 <div algorithm>
-<p>To <dfn export id=set-the-password for=url>set the password</dfn> given a <var>url</var> and
+<p>To <dfn export id=set-the-password for=url>set the password</dfn> given <var>url</var> and
 <var>password</var>, set <var>url</var>'s <a for=url>password</a> to the result of running
 <a for=string>UTF-8 percent-encode</a> on <var>password</var> using the
 <a>userinfo percent-encode set</a>.
@@ -3169,11 +3171,11 @@ and then runs these steps:
 <h3 id=url-serializing>URL serializing</h3>
 
 <div algorithm="URL serializer">
-<p>The <dfn export id=concept-url-serializer lt="URL serializer">URL serializer</dfn> takes a
-<a for=/>URL</a> <var>url</var>, with an optional boolean
-<dfn export for="URL serializer"><var>exclude scheme</var></dfn> (default false) and an optional
-boolean <dfn export for="URL serializer"><var>exclude fragment</var></dfn> (default false), and then
-runs these steps. They return an <a>ASCII string</a>.
+<p>The <dfn export id=concept-url-serializer lt="URL serializer">URL serializer</dfn> takes
+<var>url</var> (a <a for=/>URL</a>),
+<dfn export for="URL serializer"><var>exclude scheme</var></dfn> (a boolean) with default false,
+and <dfn export for="URL serializer"><var>exclude fragment</var></dfn> (a boolean) with default
+false, and then runs these steps. They return an <a>ASCII string</a>.
 
 <ol>
  <li><p>Let <var>output</var> be the empty string.
@@ -3251,9 +3253,9 @@ runs these steps. They return an <a>ASCII string</a>.
 </div>
 
 <div algorithm>
-<p>The <dfn export lt="URL path serializer|URL path serializing">URL path serializer</dfn> takes a
-<a for=/>URL</a> or <a for=/>URL path</a> <var>urlOrPath</var> and then runs these steps. They
-return an <a>ASCII string</a>.
+<p>The <dfn export lt="URL path serializer|URL path serializing">URL path serializer</dfn> takes
+<var>urlOrPath</var> (a <a for=/>URL</a> or a <a for=/>URL path</a>) and then runs these steps.
+They return an <a>ASCII string</a>.
 
 <ol>
  <li><p>Let <var>path</var> be <var>urlOrPath</var>'s <a for=url>path</a> if <var>urlOrPath</var> is
@@ -3274,10 +3276,10 @@ return an <a>ASCII string</a>.
 <h3 id=url-equivalence>URL equivalence</h3>
 
 <div algorithm="equal">
-<p>To determine whether a <a for=/>URL</a> <var>A</var>
-<dfn export for=url id=concept-url-equals lt=equal>equals</dfn> <a for=/>URL</a> <var>B</var>, with
-an optional boolean <dfn export for="url/equals"><var>exclude fragments</var></dfn> (default false),
-run these steps:
+<p>To determine whether <var>A</var> (a <a for=/>URL</a>)
+<dfn export for=url id=concept-url-equals lt=equal>equals</dfn> <var>B</var> (a <a for=/>URL</a>),
+given <dfn export for="url/equals"><var>exclude fragments</var></dfn> (a boolean) with default
+false:
 
 <ol>
  <li><p>Let <var>serializedA</var> be the result of <a lt="URL serializer">serializing</a>
@@ -3293,9 +3295,9 @@ run these steps:
 </div>
 
 <div algorithm="path equal">
-<p>To determine whether a <a for=/>URL path</a> <var>A</var>
-<dfn export for="URL path" lt=equal>equals</dfn> <a for=/>URL path</a> <var>B</var>, return true
-if <var>A</var> and <var>B</var> are <a for=/>equal</a>; otherwise false.
+<p>To determine whether <var>A</var> (a <a for=/>URL path</a>)
+<dfn export for="URL path" lt=equal>equals</dfn> <var>B</var> (a <a for=/>URL path</a>), return
+true if <var>A</var> and <var>B</var> are <a for=/>equal</a>; otherwise false.
 
 <p class=note>Comparing <a for=/>URL path segments</a> rather than serializations can matter as
 distinct <a for=/>URL paths</a> can <a lt="URL path serializer">serialize</a> identically. E.g.,
@@ -3304,9 +3306,9 @@ distinct <a for=/>URL paths</a> can <a lt="URL path serializer">serialize</a> id
 </div>
 
 <div algorithm="path starts with">
-<p>To determine whether a <a for=/>URL path</a> <var>A</var>
-<dfn export for="URL path" lt="start with|starts with">starts with</dfn> <a for=/>URL path</a>
-<var>B</var>, run these steps. They return a boolean.
+<p>To determine whether <var>A</var> (a <a for=/>URL path</a>)
+<dfn export for="URL path" lt="start with|starts with">starts with</dfn> <var>B</var> (a
+<a for=/>URL path</a>), run these steps. They return a boolean.
 
 <ol>
  <li><p>If <var>A</var> is a <a for=/>URL path segment</a> or <var>B</var> is a
@@ -3343,7 +3345,7 @@ legacy features, such as cookies, and is best avoided elsewhere.
 information. [[HTML]]
 
 <div algorithm>
-<p>The <dfn export for=url id=concept-url-origin>origin</dfn> of a <a for=/>URL</a> <var>url</var>
+<p>The <dfn export for=url id=concept-url-origin>origin</dfn> of <var>url</var> (a <a for=/>URL</a>)
 is the <a for=/>origin</a> returned by running these steps, switching on <var>url</var>'s
 <a for=url>scheme</a>:
 
@@ -3499,7 +3501,7 @@ other than <a>UTF-8</a> as well as have special logic for tuples of which the na
 <div algorithm>
 <p>The
 <dfn export id=concept-urlencoded-parser lt="urlencoded parser"><code>application/x-www-form-urlencoded</code> parser</dfn>
-takes a byte sequence <var>input</var>, and then runs these steps:
+takes <var>input</var> (a byte sequence), and then runs these steps:
 
 <ol>
  <li><p>Let <var>sequences</var> be the result of splitting <var>input</var> on
@@ -3547,8 +3549,8 @@ takes a byte sequence <var>input</var>, and then runs these steps:
 <div algorithm>
 <p>The
 <dfn export id=concept-urlencoded-serializer lt="urlencoded serializer"><code>application/x-www-form-urlencoded</code> serializer</dfn>
-takes a list of name-value tuples <var>tuples</var>, with an optional <a for=/>encoding</a>
-<var>encoding</var> (default <a>UTF-8</a>), and then runs these steps. They return an
+takes <var>tuples</var> (a list of name-value tuples) and <var>encoding</var> (an
+<a for=/>encoding</a>) with default <a>UTF-8</a>, and then runs these steps. They return an
 <a>ASCII string</a>.
 
 <ol>
@@ -3588,7 +3590,7 @@ takes a list of name-value tuples <var>tuples</var>, with an optional <a for=/>e
 
 <p>The
 <dfn id=concept-urlencoded-string-parser lt="urlencoded string parser"><code>application/x-www-form-urlencoded</code> string parser</dfn>
-takes a <a>scalar value string</a> <var>input</var>, <a>UTF-8 encodes</a> it, and then returns the
+takes <var>input</var> (a <a>scalar value string</a>), <a>UTF-8 encodes</a> it, and then returns the
 result of <a lt="urlencoded parser"><code>application/x-www-form-urlencoded</code> parsing</a> it.
 
 
@@ -3637,8 +3639,8 @@ interface URL {
 </ul>
 
 <div algorithm>
-<p>The <dfn>API URL parser</dfn> takes a <a>scalar value string</a> <var>url</var> and an optional
-null-or-<a>scalar value string</a> <var>base</var> (default null), and then runs these steps:
+<p>The <dfn>API URL parser</dfn> takes <var>url</var> (a <a>scalar value string</a>) and
+<var>base</var> (null or a <a>scalar value string</a>) with default null, and then runs these steps:
 
 <ol>
  <li><p>Let <var>parsedBase</var> be null.
@@ -3659,8 +3661,8 @@ null-or-<a>scalar value string</a> <var>base</var> (default null), and then runs
 </div>
 
 <div algorithm>
-<p>To <dfn for=URL>initialize</dfn> a {{URL}} object <var>url</var> with a <a for=/>URL</a>
-<var>urlRecord</var>:
+<p>To <dfn for=URL>initialize</dfn> <var>url</var> (a {{URL}} object) given <var>urlRecord</var> (a
+<a for=/>URL</a>):
 
 <ol>
  <li><p>Let <var>query</var> be <var>urlRecord</var>'s <a for=url>query</a>, if that is non-null;
@@ -4087,8 +4089,8 @@ console.log(url.searchParams.get('b')); // "~"</code></pre>
 </ul>
 
 <div algorithm>
-<p>To <dfn for=URLSearchParams oldids=concept-urlsearchparams-new>initialize</dfn> a
-{{URLSearchParams}} object <var>query</var> with <var>init</var>:
+<p>To <dfn for=URLSearchParams oldids=concept-urlsearchparams-new>initialize</dfn> <var>query</var>
+(a {{URLSearchParams}} object) given <var>init</var>:
 
 <ol>
  <li>
@@ -4120,8 +4122,8 @@ console.log(url.searchParams.get('b')); // "~"</code></pre>
 </div>
 
 <div algorithm>
-<p>To <dfn for=URLSearchParams id=concept-urlsearchparams-update>update</dfn> a {{URLSearchParams}}
-object <var>query</var>:
+<p>To <dfn for=URLSearchParams id=concept-urlsearchparams-update>update</dfn> <var>query</var> (a
+{{URLSearchParams}} object):
 
 <ol>
  <li><p>If <var>query</var>'s <a for=URLSearchParams>URL object</a> is null, then return.
