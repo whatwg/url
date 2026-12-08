@@ -3497,8 +3497,8 @@ other than <a>UTF-8</a> as well as have special logic for tuples of which the na
 
 <div algorithm>
 <p>The
-<dfn export id=concept-urlencoded-parser lt="urlencoded parser"><code>application/x-www-form-urlencoded</code> parser</dfn>
-takes <var>input</var> (a byte sequence), and then runs these steps:
+<dfn export id=concept-urlencoded-parser lt="urlencoded parser"><code>application/x-www-form-urlencoded</code> parser</dfn>,
+given <var>input</var> (a byte sequence), runs these steps:
 
 <ol>
  <li><p>Let <var>sequences</var> be the result of splitting <var>input</var> on
@@ -3545,9 +3545,9 @@ takes <var>input</var> (a byte sequence), and then runs these steps:
 
 <div algorithm>
 <p>The
-<dfn export id=concept-urlencoded-serializer lt="urlencoded serializer"><code>application/x-www-form-urlencoded</code> serializer</dfn>
-takes <var>tuples</var> (a list of name-value tuples) and <var>encoding</var> (an
-<a for=/>encoding</a>) with default <a>UTF-8</a>, and then runs these steps. They return an
+<dfn export id=concept-urlencoded-serializer lt="urlencoded serializer"><code>application/x-www-form-urlencoded</code> serializer</dfn>,
+given <var>tuples</var> (a list of name-value tuples) and <var>encoding</var> (an
+<a for=/>encoding</a>) with default <a>UTF-8</a>, runs these steps. They return an
 <a>ASCII string</a>.
 
 <ol>
@@ -3586,8 +3586,8 @@ takes <var>tuples</var> (a list of name-value tuples) and <var>encoding</var> (a
 <h3 id=urlencoded-hooks>Hooks</h3>
 
 <p>The
-<dfn id=concept-urlencoded-string-parser lt="urlencoded string parser"><code>application/x-www-form-urlencoded</code> string parser</dfn>
-takes <var>input</var> (a <a>scalar value string</a>), <a>UTF-8 encodes</a> it, and then returns the
+<dfn id=concept-urlencoded-string-parser lt="urlencoded string parser"><code>application/x-www-form-urlencoded</code> string parser</dfn>,
+given <var>input</var> (a <a>scalar value string</a>), <a>UTF-8 encodes</a> it and then returns the
 result of <a lt="urlencoded parser"><code>application/x-www-form-urlencoded</code> parsing</a> it.
 
 
