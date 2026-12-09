@@ -138,6 +138,12 @@ valid input. User agents, especially conformance checkers, are encouraged to rep
     <a>forbidden host code point</a>.
     <p class=example id=example-host-invalid-code-point>"<code>foo://exa[mple.org</code>"
    <td class=yes>Yes
+  <tr>
+   <td><dfn>opaque-host-empty</dfn>
+   <td>
+    <p>An <a>opaque host</a> (in a URL that <a>is not special</a>) is empty.
+    <p class=example id=example-opaque-host-empty>"<code>foo://</code>"
+   <td class=yes>Yes
   <!-- IPv4 parser -->
   <tr>
    <td><dfn>IPv4-empty-part</dfn>
@@ -1485,6 +1491,9 @@ actually doing that with the editors of this document first.
 <a>scalar value string</a>), runs these steps. They return failure or an <a for=/>opaque host</a>.
 
 <ol>
+ <li><p>If <var>input</var> is empty, <a>opaque-host-empty</a> <a>validation error</a>, return
+ failure.
+
  <li><p>If <var>input</var> contains a <a>forbidden host code point</a>,
  <a>host-invalid-code-point</a> <a>validation error</a>, return failure.
 
