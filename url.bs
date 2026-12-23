@@ -297,9 +297,8 @@ const url = new URL("https:foo.html", "https://example.org/");</code></pre>
   <tr>
    <td><dfn>missing-scheme-non-relative-URL</dfn>
    <td>
-    <p>The input is missing a <a for=url>scheme</a>, because it does not begin with an
-    <a>ASCII alpha</a>, and either no <a>base URL</a> was provided or the <a>base URL</a> cannot be
-    used as a <a>base URL</a> because it has an <a for=url>opaque path</a>.
+    <p>The input has no <a for=url>scheme</a> and either no <a>base URL</a> was provided, or the
+    <a>base URL</a> has an <a for=url>opaque path</a> and the input does not start with U+0023 (#).
     <div class=example id=example-missing-scheme-non-relative-url>
      <p>Input's <a for=url>scheme</a> is missing and no <a>base URL</a> is given:
      <pre><code class=lang-javascript>
@@ -319,7 +318,7 @@ const url = new URL("💩", "mailto:user@example.org");</code></pre>
   <tr>
    <td><dfn>invalid-credentials</dfn>
    <td>
-    <p>The input <a>includes credentials</a>.
+    <p>The parser encounters U+0040 (@) in the <a>authority state</a>.
     <div class=example id=example-invalid-credentials>
      <p>"<code>https://user@example.org</code>"
      <p>"<code>ssh://user@example.org</code>"
@@ -328,7 +327,8 @@ const url = new URL("💩", "mailto:user@example.org");</code></pre>
   <tr>
    <td><dfn>host-missing</dfn>
    <td>
-    <p>The input has a <a>special scheme</a>, but does not contain a <a for=/>host</a>.
+    <p>A <a for=/>host</a> is missing after U+0040 (@), before a port delimiter, or in the
+    <a>host state</a> for a <a for=/>URL</a> that <a>is special</a>.
     <div class=example id=example-host-missing>
      <p>"<code>https://#fragment</code>"
      <p>"<code>https://:443</code>"
