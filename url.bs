@@ -2445,19 +2445,22 @@ default null, <var>encoding</var> (an <a for=/>encoding</a>) with default <a>UTF
    <dt><dfn export for="basic URL parser" id=no-scheme-state>no scheme state</dfn>
    <dd>
     <ol>
-     <li><p>If <var>base</var> is null, or <var>base</var> has an <a for=url>opaque path</a> and
-     <a>c</a> is not U+0023 (#), <a>missing-scheme-non-relative-URL</a> <a>validation error</a>,
-     return failure.
+     <li><p>If <var>base</var> is null, <a>missing-scheme-non-relative-URL</a>
+     <a>validation error</a>, return failure.
 
-     <li><p>Otherwise, if <var>base</var> has an <a for=url>opaque path</a> and <a>c</a> is
-     U+0023 (#), set <var>url</var>'s <a for=url>scheme</a> to
-     <var>base</var>'s <a for=url>scheme</a>,
-     <var>url</var>'s <a for=url>path</a> to
-     <var>base</var>'s <a for=url>path</a>,
-     <var>url</var>'s <a for=url>query</a> to
-     <var>base</var>'s <a for=url>query</a>,
-     <var>url</var>'s <a for=url>fragment</a> to the empty string, and set <var>state</var> to
-     <a>fragment state</a>.
+     <li>
+      <p>If <var>base</var> has an <a for=url>opaque path</a>, then:
+
+      <ol>
+       <li><p>If <a>c</a> is not U+0023 (#), <a>missing-scheme-non-relative-URL</a>
+       <a>validation error</a>, return failure.
+
+       <li><p>Set <var>url</var>'s <a for=url>scheme</a> to <var>base</var>'s
+       <a for=url>scheme</a>, <var>url</var>'s <a for=url>path</a> to <var>base</var>'s
+       <a for=url>path</a>, <var>url</var>'s <a for=url>query</a> to <var>base</var>'s
+       <a for=url>query</a>, <var>url</var>'s <a for=url>fragment</a> to the empty string, and set
+       <var>state</var> to <a>fragment state</a>.
+      </ol>
 
      <li><p>Otherwise, if <var>base</var>'s <a for=url>scheme</a> is not "<code>file</code>", set
      <var>state</var> to <a>relative state</a> and decrease <var>pointer</var> by 1.
