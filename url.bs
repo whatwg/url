@@ -3493,7 +3493,7 @@ the format is in widespread use due to the prevalence of HTML forms. [[HTML]]
 
 <p class=note>A legacy server-oriented implementation might have to support <a for=/>encodings</a>
 other than <a>UTF-8</a> as well as have special logic for tuples of which the name is
-`<code>_charset</code>`. Such logic is not described here as only <a>UTF-8</a> is conforming.
+`<code>_charset_</code>`. Such logic is not described here as only <a>UTF-8</a> is conforming.
 
 <div algorithm>
 <p>The
